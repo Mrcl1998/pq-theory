@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Complete joint spectrum of interleaved inverse-cube pair (x^-1,(x^-1)^3) vs RS(q,3)^2 in char 2, with first moment and empty extremal level",
+  "claim": "For a finite field F of characteristic 2, q=|F|, let L_s be the number of pairs of quadratics ((a,b,c),(d,e,f)) (the interleaved code RS(q,3)^2, evaluated in Horner form (a*x+b)*x+c and (d*x+e)*x+f) jointly agreeing with the inverse-cube centre (x^-1,(x^-1)^3) (second coordinate written ((x*x)*x)^-1 in the formal statement; both coordinates 0 at x=0) in exactly s points. The verified statement contains all of the following. Extremal classification: no pair has joint agreement exactly 4 (the extremal level is empty; agreement 4 is impossible for every coefficient tuple (a,b,c,d,e,f)). Top-level census: L_4=0. Census equations: total L_0+L_1+L_2+L_3+L_4=q^6; first moment L_1+2*L_2+3*L_3+4*L_4=q^5; triple moment 6*L_3+24*L_4=q*(q-1)*(q-2); pair moment 2*L_2+6*L_3+12*L_4=q^3*(q-1); and L_s=0 for s>4. Together these determine every level L_0,...,L_4 exactly: the top census fixes L_4=0, the triple and pair moments then fix L_3 and L_2, and the total together with the first-moment identity separates L_0 from L_1. In particular the joint agreement of the inverse-cube centre against RS(q,3)^2 in characteristic 2 never reaches the list-decoding radius 4 that the first coordinate alone can reach.",
+  "novelty": "First complete exact joint (interleaved/correlated-agreement) census for the inverse-cube centre at dimension 3, with the first-moment identity and the extremal classification included as conclusions of the verified statement itself. The coupling is essential and characteristic-2-specific, not a product of the two marginal spectra and not a reparametrisation of the credited inverse-pair centre (x^-1,(x^-1)^2) (PR #3943, monomial extremal pairs, cube-root dichotomy 3*L_4+1=q) or the credited inverse-fifth centre (x^-1,(x^-1)^5) (PR #4066, two-parametric extremal family, 6*L_4=(q-1)*(q-2)): in the reciprocal variable u=1/x the centre equations at a hypothetical top pair read u^3=a+b*u and u^5=d+e*u, and reducing u^5 by the first equation gives a*u^2+(b^2+e)*u+(a*b+d)=0 at three distinct u, forcing a=0; but then u^3=b*u gives u^2=b at two distinct u, impossible in characteristic 2 where squaring is injective. Hence the extremal level is empty, L_4=0 identically in q, a qualitative collapse with no analogue for the neighbouring exponents 2 and 5. Remaining levels follow from the exact factorial moments of the joint agreement size (total q^6, first moment q^5, ordered pairs q^3(q-1), ordered triples q(q-1)(q-2)) via Lagrange uniqueness in each coordinate.",
+  "prior_art": [
+    {
+      "reference": "Interleaved inverse-fifth pair vs RS(q,3)^2 joint spectrum, characteristic 2 (credited PR #4066)",
+      "relationship": "Centre (x^-1,(x^-1)^5) with two-parametric extremal pairs ((a,b,0),(a*b^2,a^2+b^3,0)) and quadratic top census 6*L_4=(q-1)*(q-2); this centre (x^-1,(x^-1)^3) has an empty extremal level, L_4=0 for every q, by the a=0 then u^2=b contradiction."
+    },
+    {
+      "reference": "Interleaved inverse pair vs RS(q,3)^2 joint spectrum, characteristic 2 (credited PR #3943)",
+      "relationship": "Centre (x^-1,(x^-1)^2) with one-parametric monomial extremal pairs ((a,0,0),(0,a,0)) and cube-root dichotomy 3*L_4+1=q; the inverse-cube centre instead admits no agreement-4 pair at all."
+    },
+    {
+      "reference": "Inverse centre x^-1 vs RS(q,3) exact spectrum, characteristic !=2,3 (credited, inverse-centre-rs3-spectrum)",
+      "relationship": "Single centre, one quadratic, complementary characteristics; no joint pair law and no empty-extremal-level phenomenon from coupling two coordinates."
+    },
+    {
+      "reference": "Joukowski centre x+x^-1 vs RS(q,3) agreement-3 level, characteristics 2 and 3 (credited PR #2808)",
+      "relationship": "Single Laurent centre at dimension 3; this is a two-coordinate interleaved centre whose top level vanishes identically in characteristic 2."
+    },
+    {
+      "reference": "Full interleaving monomial centre collapse (t5-full-interleaving-monomial-centre-collapse)",
+      "relationship": "Monomial rows x^(k+1+j) vs dimension k with extremal f_j=c*X^j; different centre (inverse-cube pair, not monomial rows), characteristic 2, and a complete joint spectrum with empty top level rather than only the common-agreement maximum."
+    }
+  ],
+  "research_direction": "T5: exact interleaved/correlated-agreement spectra for rational centres",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched open PRs on MuncleUscles/pq-theory (base research) for inverse-cube interleaved joint spectra; none open or credited (closest: own credited inverse-pair PR #3943 and inverse-fifth PR #4066). Spectrum derived from joint factorial moments plus the characteristic-2 extremal impossibility (a=0 forcing u^2=b at distinct u), brute-force verified over GF(4), GF(8), GF(16) (spectra L=[3164,844,84,4,0], [231112,29352,1624,56,0], [15758800,988816,29040,560,0]) before formalizing."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-invcube-interleaved-rs3-char2-complete-spectrum.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-invcube-interleaved-rs3-char2-complete-spectrum.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x258C5D5a7C0Cc4d8bF1cBdD43749360edE154049",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3"
+    },
+    "contributions": "Derived the complete characteristic-2 joint spectrum of the interleaved inverse-cube pair from joint factorial moments (including the first moment) and the extremal impossibility L_4=0, all stated as conclusions of the verified theorem; formalized in Lean (Mathlib only, axioms propext/Classical.choice/Quot.sound) and brute-force verified over GF(4), GF(8), GF(16)."
+  },
+  "limitations": "Characteristic 2 and dimension 3 only; in other characteristics squaring is not injective and the u^5 reduction argument does not force an empty top level, which is not claimed there. Exact census for this one interleaved centre; no general interleaved MCA bound and no decoder."
+}
